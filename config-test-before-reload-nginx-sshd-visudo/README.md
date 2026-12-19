@@ -17,7 +17,8 @@ Both in containers booted with systemd as PID 1 (`podman run --systemd=always --
 
 | File | What it is |
 |---|---|
-| `safe-apply.sh` | The wrapper from the article: back up the target, install the new file, validate, reload, check the reload took effect and the service is healthy; restore the backup on any failure. Exit codes: 2 validator or copy failed, 3 reload failed, 4 service not running, 5 nginx kept its old workers, 6 health check failed, 64-66 usage errors. |
+| `safe-apply.sh` | The wrapper from the article: back up the target, install the new file, validate, reload, check the reload took effect and the service is healthy; restore the backup on any failure. Exit codes: 2 validator or copy failed, 3 reload failed, 4 service not running, 5 nginx kept its old workers, 6 health check failed, 7 the rollback could not copy the backup back (nothing reloaded, restore by hand), 64-66 usage errors. |
+| `tests/test-restore-failure.sh` | Regression run on both stands (bind conflict, missing root, good change, symlinked target, bad arguments) plus a rollback whose backup is gone, which must end with exit 7. |
 | `tests/test-safe-apply.sh` | Runs `safe-apply.sh` against a bad `bind` listen, a missing root, a good change, an sshd `ListenAddress` that does not exist, and a Postfix size limit. Needs the matrices below to have run first (they create the baseline configs and the test key). |
 | `lab/setup-env.sh` | Builds the two root filesystems (debootstrap and `dnf --installroot`). |
 | `lab/nginx-matrix.sh` | 18 broken nginx edits: validator, `systemctl reload`, `nginx -s reload`, which revision serves, new error.log lines. |
