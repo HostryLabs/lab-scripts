@@ -20,7 +20,7 @@ cp -a "$target" "$bak" || exit 65
 workers() { [ "$svc" = nginx ] && pgrep -P "$(cat /run/nginx.pid 2>/dev/null)" | sort | tr '\n' ' '; }
 rollback() {
   echo "ROLLBACK: $1" >&2
-  cp -a "$bak" "$target"
+  cp -a "$bak" "$target" || { echo "RESTORE FAILED: could not copy $bak back to $target; restore it by hand" >&2; exit 7; }
   timeout 30 systemctl reload "$svc" 2>/dev/null || timeout 30 systemctl restart "$svc"
   sleep 2
   systemctl is-active --quiet "$svc" && echo "restored, $svc active" >&2 || echo "WARNING: $svc is NOT active after rollback" >&2
