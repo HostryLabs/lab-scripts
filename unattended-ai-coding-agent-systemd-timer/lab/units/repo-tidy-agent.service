@@ -1,0 +1,21 @@
+[Unit]
+Description=Unattended coding agent run (repo tidy)
+OnFailure=agent-alert@%n.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=agentjob
+Group=agentjob
+ExecStart=/usr/local/lib/agentjob/run-agent.sh
+# the wrapper's own timeout is 1500 s; systemd's cap sits above it
+TimeoutStartSec=30min
+# SIGTERM (143) stays a failure: a stopped run did not do its work
+LoadCredential=anthropic-key:/etc/agentjob/anthropic-key
+StateDirectory=agentjob
+RuntimeDirectory=agentjob
+Environment=RUN_DIR=/var/lib/agentjob/runs LOCK=/run/agentjob/agent.lock
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/agentjob
+PrivateTmp=yes
