@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# stub CLI for the wrapper test: ignores its arguments, emits one documented outcome
+
+printf '%s' ''
+exit 0
