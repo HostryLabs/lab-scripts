@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekday repo tidy run
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 04:40:00
+RandomizedDelaySec=15min
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
