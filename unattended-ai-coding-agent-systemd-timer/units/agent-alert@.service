@@ -1,0 +1,6 @@
+[Unit]
+Description=Alert: %i failed
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo "$(date -u +%%FT%%TZ) %i failed" >> /var/log/agent-alerts.log'
