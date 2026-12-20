@@ -1,0 +1,8 @@
+# /etc/lynis/custom.prf - local overrides; Lynis reads it after default.prf.
+# Every skip changes the hardening index (the test's points leave both sides of
+# the fraction), so note why each line is here and compare runs with the same file.
+
+# USBGuard check: a VPS has no USB ports
+skip-test=USB-3000
+# Keep SSH on port 22; skips only the "Port" detail of the SSH hardening test
+skip-test=SSH-7408:port
