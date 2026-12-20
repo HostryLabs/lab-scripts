@@ -1,0 +1,27 @@
+#!/usr/sbin/nft -f
+# Base ruleset for the knockd / fwknop examples: SSH (22) is closed
+# except for addresses that a knock daemon puts into the allow sets.
+# Elements expire on their own (flags timeout), so no "close" command is needed.
+flush ruleset
+
+table inet filter {
+	set ssh_allow4 {
+		type ipv4_addr
+		flags timeout
+	}
+	set ssh_allow6 {
+		type ipv6_addr
+		flags timeout
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		ct state invalid drop
+		iif "lo" accept
+		meta l4proto { icmp, ipv6-icmp } accept
+		tcp dport 22 ip saddr @ssh_allow4 accept
+		tcp dport 22 ip6 saddr @ssh_allow6 accept
+		# everything else (including the knock ports) is dropped silently
+	}
+}
