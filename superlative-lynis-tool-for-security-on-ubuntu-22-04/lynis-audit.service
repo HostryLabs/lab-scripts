@@ -1,0 +1,13 @@
+# /etc/systemd/system/lynis-audit.service
+[Unit]
+Description=Lynis security audit with dated report copies
+Documentation=https://cisofy.com/documentation/lynis/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lynis-audit-keep.sh
+Nice=19
+IOSchedulingClass=idle
+Environment=KEEP_DAYS=90
